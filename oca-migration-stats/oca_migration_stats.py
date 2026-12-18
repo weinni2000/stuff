@@ -5,7 +5,8 @@ For each Odoo branch and cut-off date it reports:
   * addons: number of `<addon>/__manifest__.py` files in the branch of every
     OCA repo, as of the last commit before the cut-off date
   * PR counts from GitHub search: merged, merged with "MIG" in the title,
-    opened, and still open
+    opened, open on the date (still open now, or closed/merged after it),
+    and still open now
 
 Requires the GitHub CLI (`gh`), logged in. Uses roughly 2 API calls per OCA
 repo and branch (about 550 per branch), well under the 5000/hour limit.
@@ -58,11 +59,14 @@ def search_count(query):
 
 def pr_counts(branch, date):
     base = f"org:OCA is:pr base:{branch}"
+    still_open = search_count(f"{base} is:open created:<{date}")
+    closed_later = search_count(f"{base} is:closed created:<{date} closed:>={date}")
     return {
         "merged PRs": search_count(f"{base} is:merged merged:<{date}"),
         "merged MIG PRs": search_count(f"{base} is:merged merged:<{date} MIG in:title"),
         "PRs opened": search_count(f"{base} created:<{date}"),
-        "of those still open today": search_count(f"{base} is:open created:<{date}"),
+        "open on the date": still_open + closed_later,
+        "of those still open today": still_open,
     }
 
 

@@ -17,8 +17,9 @@ For each `BRANCH@DATE` the script looks at every OCA repo and counts:
   commit before the date. This counts every addon, including ones marked
   `installable: False`.
 - **PRs**, from GitHub search: merged into the branch before the date, merged
-  with "MIG" in the title, opened before the date, and opened before the date
-  but still open today.
+  with "MIG" in the title, opened before the date, **open on the date**
+  (opened before it and not closed or merged until it), and opened before the
+  date but still open today.
 
 It needs only Python 3 and a logged-in [GitHub CLI](https://cli.github.com/).
 A run takes a few minutes and about 550 API calls per branch.
@@ -34,10 +35,13 @@ A run takes a few minutes and about 550 API calls per branch.
 | merged PRs | 145 | 534 |
 | merged MIG PRs | 127 | 345 |
 | PRs opened | 675 | 1977 |
+| **open on the date** | **453** | **1317** |
 | of those still open today | 45 | 1296 |
 
 Odoo 20 has about twice as many addons as Odoo 19 did a year earlier. The review
-backlog is far larger, though: about two thirds of the 20.0 PRs are still open.
+backlog is far larger, though: on the same day of the year 1317 PRs were open
+against 20.0, nearly three times the 453 against 19.0. For 19.0, 408 of those
+453 have been closed or merged since.
 
 ### Caveats
 
